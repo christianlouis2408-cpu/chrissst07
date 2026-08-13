@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatika - Christian Louis</title>
+    <meta name="description" content="Materi dan artikel Informatika milik Christian Louis, SMA Cinta Kasih Tzu Chi.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'om-cream': '#F9F6F0',
+                        'om-dark': '#1c1c1c',
+                        'om-navy': '#1B263B',
+                        'om-gold': '#C5A059',
+                        'om-forest': '#2E4A3D',
+                        'om-burgundy': '#722F37',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+
+<body class="font-sans antialiased min-h-screen flex flex-col bg-om-cream dark:bg-om-dark text-om-navy dark:text-om-cream transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="bg-om-cream/90 dark:bg-om-dark/90 backdrop-blur-md sticky top-0 z-50 border-b border-om-gold/15 dark:border-om-gold/10 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex-shrink-0 flex items-center">
+                    <span class="font-serif text-2xl font-bold text-om-navy dark:text-gray-100 tracking-wider transition-colors">C<span class="text-om-gold">L</span>.</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <div class="relative group py-2">
+                        <a href="index.html" class="nav-link font-sans text-sm tracking-widest uppercase text-om-navy dark:text-gray-100 hover:text-om-gold transition-colors inline-flex items-center gap-1">
+                            Dashboard
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 opacity-70 group-hover:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <!-- Dropdown -->
+                        <div class="absolute left-0 top-full mt-0 w-48 bg-white dark:bg-[#1c1c1c] border border-om-gold/20 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 transform origin-top-left scale-95 group-hover:scale-100">
+                            <a href="index.html#hero-section" class="block px-4 py-3 text-xs font-semibold uppercase tracking-widest text-om-navy dark:text-gray-200 hover:bg-om-gold/10 hover:text-om-gold transition-colors border-b border-gray-100 dark:border-gray-800">Introduction</a>
+                            <a href="index.html#schedule-section" class="block px-4 py-3 text-xs font-semibold uppercase tracking-widest text-om-navy dark:text-gray-200 hover:bg-om-gold/10 hover:text-om-gold transition-colors border-b border-gray-100 dark:border-gray-800">Schedule</a>
+                            <a href="index.html#kalkulator-section" class="block px-4 py-3 text-xs font-semibold uppercase tracking-widest text-om-navy dark:text-gray-200 hover:bg-om-gold/10 hover:text-om-gold transition-colors border-b border-gray-100 dark:border-gray-800">Kalkulator</a>
+                            <a href="index.html#pomodoro-section" class="block px-4 py-3 text-xs font-semibold uppercase tracking-widest text-om-navy dark:text-gray-200 hover:bg-om-gold/10 hover:text-om-gold transition-colors">Pomodoro Timer</a>
+                        </div>
+                    </div>
+                    <a href="profil.html" class="nav-link font-sans text-sm tracking-widest uppercase text-om-navy dark:text-gray-100 hover:text-om-gold transition-colors">Profil</a>
+                    <a href="informatika.html" class="nav-link active font-sans text-sm tracking-widest uppercase text-om-navy dark:text-gray-100 hover:text-om-gold transition-colors">Informatika</a>
+                    <a href="bahasa.html" class="nav-link font-sans text-sm tracking-widest uppercase text-om-navy dark:text-gray-100 hover:text-om-gold transition-colors">B. Indonesia</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" type="button" class="w-9 h-9 flex items-center justify-center text-om-navy dark:text-gray-100 hover:text-om-gold dark:hover:text-om-gold focus:outline-none transition-colors border border-om-gold/20 hover:border-om-gold/50">
+                        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Mobile menu button -->
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-menu-button" class="text-om-navy dark:text-gray-100 hover:text-om-gold focus:outline-none transition-colors">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-om-cream dark:bg-om-dark border-t border-om-gold/20 dark:border-om-gold/10 shadow-lg absolute w-full z-40 transition-colors duration-300">
+            <div class="px-4 pt-2 pb-4 space-y-1 flex flex-col bg-om-cream/95 dark:bg-om-dark/95 backdrop-blur-sm">
+                <div>
+                    <a href="index.html" class="block px-4 py-3.5 text-sm font-medium text-om-navy dark:text-gray-100 hover:text-om-gold uppercase tracking-widest border-b border-gray-100 dark:border-gray-800 transition-colors">Dashboard</a>
+                    <div class="pl-8 flex flex-col border-b border-gray-100 dark:border-gray-800 bg-om-gold/5">
+                        <a href="index.html#hero-section" class="block py-2.5 text-xs font-semibold text-om-navy dark:text-gray-300 hover:text-om-gold transition-colors">Introduction</a>
+                        <a href="index.html#schedule-section" class="block py-2.5 text-xs font-semibold text-om-navy dark:text-gray-300 hover:text-om-gold transition-colors">Schedule</a>
+                        <a href="index.html#kalkulator-section" class="block py-2.5 text-xs font-semibold text-om-navy dark:text-gray-300 hover:text-om-gold transition-colors">Kalkulator</a>
+                        <a href="index.html#pomodoro-section" class="block py-2.5 text-xs font-semibold text-om-navy dark:text-gray-300 hover:text-om-gold transition-colors">Pomodoro Timer</a>
+                    </div>
+                </div>
+                <a href="profil.html" class="block px-3 py-3 text-sm font-medium text-om-navy dark:text-gray-100 hover:text-om-gold uppercase tracking-widest border-b border-gray-200 dark:border-gray-800 transition-colors">Profil</a>
+                <a href="informatika.html" class="block px-3 py-3 text-sm font-medium text-om-gold uppercase tracking-widest border-b border-gray-200 dark:border-gray-800">Informatika</a>
+                <a href="bahasa.html" class="block px-3 py-3 text-sm font-medium text-om-navy dark:text-gray-100 hover:text-om-gold uppercase tracking-widest transition-colors">B. Indonesia</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow w-full">
+        <section id="informatika">
+
+            <!-- Hero Image -->
+            <div class="w-full relative overflow-hidden" style="max-height:320px;">
+                <img src="informatika_globe.png" alt="Globe Digital Informatika" class="w-full object-cover object-center" style="max-height:320px;" onerror="this.style.display='none'">
+                <div class="absolute inset-0 bg-gradient-to-t from-om-navy/80 via-om-navy/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-8">
+                    <div class="max-w-4xl mx-auto">
+                        <p class="text-xs uppercase tracking-widest text-om-gold font-semibold mb-1">Mata Pelajaran</p>
+                        <h1 class="font-serif text-2xl md:text-3xl font-bold text-white">Materi Informatika</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+                <h1 class="font-serif text-3xl md:text-4xl font-bold text-om-navy dark:text-gray-100 mb-2 transition-colors">Materi Informatika</h1>
+                <div class="vintage-divider">
+                    <span class="vintage-divider-icon">⚜</span>
+                </div>
+                <p class="mt-2 text-gray-600 dark:text-gray-400 font-light max-w-2xl mx-auto">Daftar materi pelajaran Informatika yang saya pelajari.</p>
+            </div>
+
+                <!-- Daftar Materi -->
+                <div class="max-w-4xl mx-auto bg-white dark:bg-[#252525] shadow-lg border-t-4 border-om-navy p-8 md:p-10 mb-10 transition-colors">
+                    <p class="section-label justify-center mb-6">&#9670; Daftar Materi &#9670;</p>
+                    <div id="informatika-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- Artikel 1 -->
+                <div class="article-card max-w-4xl mx-auto mt-6 bg-white dark:bg-[#252525] shadow-md border-t-4 border-om-gold p-7 md:p-10 old-money-border transition-colors reveal">
+                    <div class="old-money-corner corner-tl"></div>
+                    <div class="old-money-corner corner-tr"></div>
+                    <div class="old-money-corner corner-bl"></div>
+                    <div class="old-money-corner corner-br"></div>
+
+                <button onclick="toggleArticle('info-1')" class="w-full flex items-center justify-between focus:outline-none group">
+                    <h2 class="font-serif text-xl md:text-2xl font-bold text-om-navy dark:text-gray-100 group-hover:text-om-gold transition-colors text-left pr-4">
+                        Memahami Dasar Informatika dan Pentingnya di Era Digital
+                    </h2>
+                    <svg id="icon-info-1" class="w-6 h-6 flex-shrink-0 text-om-gold transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <div id="info-1" class="hidden mt-6 pt-6 border-t border-gray-100 dark:border-gray-700">
+                    <div class="space-y-5 text-gray-700 dark:text-gray-300 font-light leading-relaxed text-justify">
+                        <p>
+                            Informatika merupakan disiplin ilmu yang mempelajari transformasi fakta berlambang, yaitu data maupun informasi, pada mesin berbasis komputasi. Ilmu ini mencakup berbagai bidang mulai dari sistem informasi, ilmu komputer, teknik komputer, hingga manajemen informasi yang saling berkaitan. Perkembangan informatika tidak bisa dilepaskan dari kemajuan perangkat keras dan perangkat lunak yang terus berkembang dari waktu ke waktu. Mulai dari komputer berukuran sebesar ruangan pada era 1950-an hingga smartphone yang kini muat di saku, semua adalah hasil evolusi informatika. Memahami akar disiplin ini membantu kita mengapresiasi betapa revolusionernya teknologi yang kita gunakan setiap hari.
+                        </p>
+                        <p>
+                            Penguasaan dasar informatika menanamkan pola pikir komputasional (<em>computational thinking</em>), yaitu kemampuan memecahkan masalah dengan cara yang logis, terstruktur, dan efisien. Pola pikir ini meliputi empat komponen utama: dekomposisi (memecah masalah besar menjadi bagian kecil), pengenalan pola, abstraksi, dan perancangan algoritma. Keterampilan ini tidak hanya berguna di bidang teknologi, tetapi juga dapat diterapkan dalam memecahkan masalah di kehidupan sehari-hari. Seorang dokter, guru, pengusaha, hingga seniman pun dapat memperoleh manfaat besar dari cara berpikir yang terstruktur ini. Itulah mengapa <em>computational thinking</em> kini diajarkan sebagai kecakapan dasar di banyak kurikulum pendidikan dunia.
+                        </p>
+                        <p>
+                            Informatika juga berperan besar dalam mendorong inovasi di berbagai sektor industri modern. Kecerdasan buatan (<em>Artificial Intelligence</em>), analisis data besar (<em>Big Data</em>), komputasi awan (<em>Cloud Computing</em>), dan Internet of Things (IoT) adalah beberapa cabang terapan informatika yang saat ini sedang mengubah cara manusia bekerja dan berinteraksi. Di bidang kesehatan, algoritma informatika digunakan untuk mendeteksi penyakit lebih awal melalui analisis gambar medis. Di bidang pertanian, sensor IoT membantu petani memantau kondisi tanah dan cuaca secara real-time. Semua inovasi ini bersumber dari pemahaman mendalam terhadap prinsip-prinsip dasar informatika.
+                        </p>
+                        <p>
+                            Dengan fondasi informatika yang kuat, siswa tidak hanya diajarkan untuk menjadi konsumen teknologi, melainkan juga untuk menjadi pencipta dan inovator yang mampu memberi dampak positif bagi masyarakat. Kemampuan pemrograman, perancangan sistem, dan analisis data adalah contoh keterampilan konkret yang lahir dari studi informatika yang serius. Di era persaingan global, individu yang melek informatika memiliki keunggulan kompetitif yang sangat signifikan di pasar kerja. Banyak profesi masa depan, bahkan di bidang seni dan humaniora, akan membutuhkan setidaknya pemahaman dasar tentang informatika. Oleh karena itu, belajar informatika sejak dini adalah investasi terbaik untuk mempersiapkan diri menghadapi tantangan abad ke-21.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+                <!-- Artikel 2 -->
+                <div class="article-card max-w-4xl mx-auto mt-6 bg-white dark:bg-[#252525] shadow-md border-t-4 border-om-gold p-7 md:p-10 old-money-border transition-colors reveal">
+                    <div class="old-money-corner corner-tl"></div>
+                    <div class="old-money-corner corner-tr"></div>
+                    <div class="old-money-corner corner-bl"></div>
+                    <div class="old-money-corner corner-br"></div>
+
+                <button onclick="toggleArticle('info-2')" class="w-full flex items-center justify-between focus:outline-none group">
+                    <h2 class="font-serif text-xl md:text-2xl font-bold text-om-navy dark:text-gray-100 group-hover:text-om-gold transition-colors text-left pr-4">
+                        Pengenalan Kriptografi: Seni Menjaga Keamanan Pesan
+                    </h2>
+                    <svg id="icon-info-2" class="w-6 h-6 flex-shrink-0 text-om-gold transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <div id="info-2" class="hidden mt-6 pt-6 border-t border-gray-100 dark:border-gray-700">
+                    <div class="space-y-5 text-gray-700 dark:text-gray-300 font-light leading-relaxed text-justify">
+                        <p>
+                            Kriptografi adalah ilmu dan seni untuk menjaga kerahasiaan pesan agar tidak dapat dibaca oleh pihak yang tidak berwenang. Dalam dunia digital yang semakin terbuka, kriptografi memainkan peran yang sangat krusial dalam melindungi data dan informasi sensitif dari ancaman penyadapan dan pencurian. Proses kriptografi melibatkan dua operasi utama: enkripsi, yaitu mengubah pesan asli (<em>plaintext</em>) menjadi pesan tersandi (<em>ciphertext</em>), dan dekripsi, yaitu mengembalikan pesan tersandi ke bentuk aslinya. Hanya pihak yang memiliki kunci (<em>key</em>) yang tepat yang dapat melakukan dekripsi dengan sukses. Tanpa kriptografi, semua komunikasi digital kita, mulai dari pesan pribadi hingga transaksi perbankan, akan sangat rentan terhadap kejahatan siber.
+                        </p>
+                        <p>
+                            Sejarah kriptografi telah berlangsung ribuan tahun sebelum era komputer ada. Salah satu contoh tertua adalah <em>Caesar Cipher</em>, yang digunakan oleh Julius Caesar untuk mengirim pesan rahasia kepada para jenderalnya dengan menggeser setiap huruf sebanyak tiga posisi dalam alfabet. Pada Perang Dunia II, mesin Enigma milik Jerman menjadi sistem kriptografi tercanggih pada masanya, hingga berhasil dipecahkan oleh tim matematikawan yang dipimpin Alan Turing. Peristiwa pemecahan Enigma dianggap sebagai salah satu tonggak awal ilmu komputer modern. Kini, kriptografi modern jauh lebih kompleks dan menggunakan algoritma matematika yang sangat canggih.
+                        </p>
+                        <p>
+                            Terdapat dua jenis utama kriptografi yang digunakan saat ini. Pertama, kriptografi kunci simetris (<em>symmetric key cryptography</em>), di mana kunci yang sama digunakan untuk enkripsi dan dekripsi, sehingga lebih cepat namun memerlukan cara aman untuk berbagi kunci. Kedua, kriptografi kunci asimetris (<em>asymmetric key cryptography</em>) atau kriptografi kunci publik, yang menggunakan sepasang kunci berbeda: kunci publik untuk enkripsi dan kunci privat untuk dekripsi, sehingga lebih aman untuk komunikasi terbuka. Algoritma RSA, yang ditemukan pada 1977, adalah salah satu algoritma kunci asimetris paling terkenal dan masih banyak digunakan hingga hari ini. Protokol HTTPS yang melindungi situs web juga bergantung pada kriptografi kunci asimetris untuk membangun koneksi yang aman.
+                        </p>
+                        <p>
+                            Mempelajari kriptografi memberikan pemahaman yang mendalam tentang pentingnya privasi, integritas data, dan kepercayaan dalam ekosistem digital. Dengan kriptografi, informasi pribadi seperti kata sandi, nomor kartu kredit, dan data medis dapat terlindungi dengan baik meskipun melewati jaringan internet yang tidak aman. Di masa depan, kemunculan komputasi kuantum diperkirakan akan mampu memecahkan algoritma kriptografi yang ada saat ini, mendorong para ilmuwan untuk mengembangkan kriptografi pasca-kuantum (<em>post-quantum cryptography</em>). Hal ini menunjukkan bahwa kriptografi adalah ilmu yang terus berkembang dan beradaptasi seiring dengan perkembangan teknologi. Memahami kriptografi adalah langkah awal yang penting bagi siapa pun yang ingin berkarier di bidang keamanan siber.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+                <!-- Artikel 3 -->
+                <div class="article-card max-w-4xl mx-auto mt-6 bg-white dark:bg-[#252525] shadow-md border-t-4 border-om-gold p-7 md:p-10 old-money-border transition-colors reveal">
+                    <div class="old-money-corner corner-tl"></div>
+                    <div class="old-money-corner corner-tr"></div>
+                    <div class="old-money-corner corner-bl"></div>
+                    <div class="old-money-corner corner-br"></div>
+
+                <button onclick="toggleArticle('info-3')" class="w-full flex items-center justify-between focus:outline-none group">
+                    <h2 class="font-serif text-xl md:text-2xl font-bold text-om-navy dark:text-gray-100 group-hover:text-om-gold transition-colors text-left pr-4">
+                        Memahami UU ITE: Etika dan Hukum di Dunia Maya
+                    </h2>
+                    <svg id="icon-info-3" class="w-6 h-6 flex-shrink-0 text-om-gold transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <div id="info-3" class="hidden mt-6 pt-6 border-t border-gray-100 dark:border-gray-700">
+                    <div class="space-y-5 text-gray-700 dark:text-gray-300 font-light leading-relaxed text-justify">
+                        <p>
+                            Undang-Undang Informasi dan Transaksi Elektronik (UU ITE) adalah landasan hukum yang mengatur segala bentuk interaksi, transaksi, dan konten di dunia maya (<em>cyberspace</em>) di Indonesia. Pertama kali disahkan pada tahun 2008 dan direvisi pada tahun 2016, UU ITE hadir sebagai respons atas pesatnya perkembangan teknologi internet yang membawa dampak sosial dan hukum yang sangat besar. Keberadaan undang-undang ini sangat penting untuk memberikan kepastian hukum bagi pengguna dan pelaku bisnis digital. UU ITE melindungi hak-hak warganet sekaligus menegakkan batas-batas yang tidak boleh dilanggar dalam beraktivitas di dunia digital. Tanpa regulasi ini, ekosistem digital Indonesia akan rentan terhadap berbagai bentuk penyalahgunaan dan kejahatan siber.
+                        </p>
+                        <p>
+                            Dalam UU ITE, terdapat sejumlah perbuatan yang secara tegas dilarang dan dapat dikenai sanksi pidana. Larangan tersebut mencakup penyebaran konten yang melanggar kesusilaan, penyebaran berita bohong atau hoaks yang merugikan masyarakat, penyebaran ujaran kebencian berdasarkan SARA, serta pencemaran nama baik melalui media elektronik. Selain itu, UU ITE juga mengatur larangan akses ilegal ke sistem elektronik orang lain (<em>hacking</em>), penyadapan komunikasi, hingga manipulasi data dan sistem informasi. Pelanggaran terhadap ketentuan-ketentuan ini dapat diancam dengan hukuman penjara dan denda yang cukup berat. Oleh karena itu, setiap pengguna internet wajib memahami batasan-batasan yang diatur dalam UU ITE sebelum beraktivitas di dunia maya.
+                        </p>
+                        <p>
+                            UU ITE juga memberikan pengakuan terhadap dokumen elektronik, tanda tangan elektronik, dan kontrak elektronik sebagai bukti hukum yang sah di pengadilan. Hal ini menjadi fondasi penting bagi perkembangan ekonomi digital Indonesia, karena transaksi <em>e-commerce</em> dan kontrak bisnis digital kini memiliki kekuatan hukum yang setara dengan dokumen fisik. Perlindungan data pribadi (<em>personal data protection</em>) juga diatur di dalamnya, mewajibkan penyelenggara sistem elektronik untuk menjaga kerahasiaan data penggunanya. Pemerintah pun mengatur bahwa sistem elektronik strategis wajib berlokasi di Indonesia untuk menjamin kedaulatan data nasional. Berbagai ketentuan ini mencerminkan upaya Indonesia untuk membangun ekosistem digital yang aman, terpercaya, dan berdaulat.
+                        </p>
+                        <p>
+                            Sebagai generasi digital yang tumbuh bersama internet, memahami UU ITE bukan sekadar kewajiban hukum, melainkan bagian dari tanggung jawab sosial kita sebagai warga negara yang baik. Etika digital mencakup sikap bertanggung jawab dalam menyebarkan informasi, menghormati privasi orang lain, dan tidak menggunakan teknologi untuk merugikan sesama. Sebelum membagikan sebuah konten di media sosial, kita perlu memeriksa kebenaran informasi tersebut agar tidak secara tidak sengaja menyebarkan hoaks yang dapat meresahkan masyarakat. Kesadaran akan batasan hukum dan etika digital adalah bekal terpenting agar kita dapat menjadi warga digital yang cerdas, kritis, dan bertanggung jawab. Dengan mematuhi UU ITE dan menjunjung tinggi etika digital, kita turut berkontribusi dalam menciptakan ruang siber Indonesia yang sehat dan positif bagi semua.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            </div><!-- /article-card 3 -->
+
+            </div><!-- /content wrapper -->
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-om-navy text-om-cream mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-8">
+                <div>
+                    <span class="font-serif text-2xl font-bold tracking-wider block mb-3">C<span class="text-om-gold">L</span>.</span>
+                    <p class="text-sm text-om-cream/60 font-light leading-relaxed">Ruang digital Christian Louis.<br>Murid SMA Cinta Kasih Tzu Chi, kelas 11.</p>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-om-gold mb-4 font-medium">Navigasi</p>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-sm text-om-cream/60 hover:text-om-gold transition-colors">Dashboard</a></li>
+                        <li><a href="profil.html" class="text-sm text-om-cream/60 hover:text-om-gold transition-colors">Profil</a></li>
+                        <li><a href="informatika.html" class="text-sm text-om-gold font-medium">Informatika</a></li>
+                        <li><a href="bahasa.html" class="text-sm text-om-cream/60 hover:text-om-gold transition-colors">Bahasa Indonesia</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-om-gold mb-4 font-medium">Kontak</p>
+                    <div class="space-y-3">
+                        <a href="https://wa.me/qr/XYCXIZ5PQJLNM1" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-sm text-om-cream/60 hover:text-om-gold transition-colors group">
+                            <span class="w-8 h-8 border border-om-cream/10 group-hover:border-om-gold flex items-center justify-center transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 3.4l-5.05 .4"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg>
+                            </span>WhatsApp
+                        </a>
+                        <a href="https://www.instagram.com/chrissst07?igsh=Z2h0aTRqbGV2dWZu" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-sm text-om-cream/60 hover:text-om-gold transition-colors group">
+                            <span class="w-8 h-8 border border-om-cream/10 group-hover:border-om-gold flex items-center justify-center transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                            </span>Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-om-cream/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+                <p class="text-xs text-om-cream/40 font-light">&copy; 2026 Christian Louis Effendi. All rights reserved.</p>
+                <div class="vintage-divider opacity-30" style="margin:0;max-width:200px;"><span class="vintage-divider-icon text-xs">&#9670;</span></div>
+                <p class="text-xs text-om-cream/40 font-light">SMA Cinta Kasih Tzu Chi</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         KALKULATOR SECTION
+    ============================================================ -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16" id="kalkulator">
+        <div class="text-center mb-8">
+            <p class="section-label justify-center">&#9670; Kalkulator &#9670;</p>
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-om-navy dark:text-gray-100 mb-2 transition-colors">Kalkulator</h2>
+            <div class="vintage-divider wide"><span class="vintage-divider-icon">&#9884;</span></div>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400 font-light max-w-lg mx-auto">
+                Konversi bilangan antar sistem bilangan dan enkripsi teks dengan cipher klasik.
+            </p>
+        </div>
+
+        <div class="bg-white dark:bg-[#252525] shadow-xl border-t-4 border-om-navy overflow-hidden transition-colors">
+
+            <!-- Tabs -->
+            <div class="flex border-b border-gray-100 dark:border-gray-700">
+                <button id="calc-tab-num" onclick="switchCalcTab('num')"
+                    class="calc-tab calc-tab-active flex-1 py-3 text-xs font-bold uppercase tracking-widest transition-colors">
+                    &#9701; Konversi Bilangan
+                </button>
+                <button id="calc-tab-enc" onclick="switchCalcTab('enc')"
+                    class="calc-tab flex-1 py-3 text-xs font-bold uppercase tracking-widest transition-colors">
+                    &#128274; Enkripsi Cipher
+                </button>
+            </div>
+
+            <!-- ── TAB 1: Konversi Bilangan ── -->
+            <div id="calc-panel-num" class="p-6 md:p-8">
+                <p class="text-xs text-gray-400 dark:text-gray-500 uppercase tracking-widest font-semibold mb-4">Masukkan angka di salah satu kolom:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <!-- Desimal -->
+                    <div class="calc-input-group">
+                        <label class="calc-label" for="num-dec">Desimal (Base 10)</label>
+                        <input id="num-dec" class="calc-input" type="text" placeholder="mis. 255" oninput="convertNum(this,'10')">
+                    </div>
+                    <!-- Biner -->
+                    <div class="calc-input-group">
+                        <label class="calc-label" for="num-bin">Biner (Base 2)</label>
+                        <input id="num-bin" class="calc-input" type="text" placeholder="mis. 11111111" oninput="convertNum(this,'2')">
+                    </div>
+                    <!-- Oktal -->
+                    <div class="calc-input-group">
+                        <label class="calc-label" for="num-oct">Oktal (Base 8)</label>
+                        <input id="num-oct" class="calc-input" type="text" placeholder="mis. 377" oninput="convertNum(this,'8')">
+                    </div>
+                    <!-- Heksadesimal -->
+                    <div class="calc-input-group">
+                        <label class="calc-label" for="num-hex">Heksadesimal (Base 16)</label>
+                        <input id="num-hex" class="calc-input" type="text" placeholder="mis. FF" oninput="convertNum(this,'16')">
+                    </div>
+                </div>
+                <p id="num-error" class="mt-3 text-xs text-red-500 font-semibold hidden">&#9888; Input tidak valid untuk basis tersebut.</p>
+                <button onclick="clearNum()" class="calc-clear-btn mt-5">Reset</button>
+            </div>
+
+            <!-- ── TAB 2: Enkripsi ── -->
+            <div id="calc-panel-enc" class="p-6 md:p-8 hidden">
+
+                <!-- Parameter cipher -->
+                <div id="enc-param-caesar" class="enc-param mb-4 flex items-center gap-3">
+                    <label class="calc-label" style="white-space:nowrap;">Geser (Shift):</label>
+                    <input id="enc-shift" type="number" min="1" max="25" value="3" class="calc-input" style="max-width:90px;" oninput="runCipher()">
+                    <span class="text-xs text-gray-400">1 – 25</span>
+                </div>
+
+                <!-- Input plaintext -->
+                <div class="calc-input-group mb-4">
+                    <label class="calc-label" for="enc-plain">Teks Asli (Plaintext)</label>
+                    <textarea id="enc-plain" class="calc-input" rows="3" placeholder="Ketik teks di sini..." oninput="runCipher()"></textarea>
+                </div>
+
+                <!-- Mode enkripsi / dekripsi -->
+                <div class="flex gap-3 mb-4">
+                    <button id="enc-mode-e" onclick="setEncMode('encrypt')" class="enc-mode-btn enc-mode-active">&#128274; Enkripsi</button>
+                    <button id="enc-mode-d" onclick="setEncMode('decrypt')" class="enc-mode-btn">&#128275; Dekripsi</button>
+                </div>
+
+                <!-- Output ciphertext -->
+                <div class="calc-input-group">
+                    <label class="calc-label" for="enc-cipher">Hasil</label>
+                    <textarea id="enc-cipher" class="calc-input calc-output" rows="3" readonly placeholder="Hasil akan muncul di sini..."></textarea>
+                </div>
+                <div class="flex gap-2 mt-4">
+                    <button onclick="copyEncResult()" class="calc-copy-btn">&#128203; Salin Hasil</button>
+                    <button onclick="clearEnc()" class="calc-clear-btn">Reset</button>
+                </div>
+                <p id="enc-info" class="mt-3 text-xs text-om-gold font-semibold"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kalkulator JS -->
+    <script>
+    // ── Tab switching ────────────────────────────────────────
+    function switchCalcTab(tab) {
+        ['num','enc'].forEach(function(t) {
+            document.getElementById('calc-panel-' + t).classList.toggle('hidden', t !== tab);
+            var btn = document.getElementById('calc-tab-' + t);
+            btn.classList.toggle('calc-tab-active', t === tab);
+        });
+    }
+
+    // ══════════════════════════════════════════════
+    // TAB 1 — KONVERSI BILANGAN
+    // ══════════════════════════════════════════════
+    var _converting = false; // flag cegah infinite loop
+
+    function convertNum(srcInput, fromBase) {
+        if (_converting) return;
+        _converting = true;
+
+        var raw = srcInput.value.trim().toUpperCase();
+        var err = document.getElementById('num-error');
+
+        if (raw === '') {
+            ['num-dec','num-bin','num-oct','num-hex'].forEach(function(id) {
+                if (document.getElementById(id) !== srcInput) document.getElementById(id).value = '';
+            });
+            err.classList.add('hidden');
+            _converting = false;
+            return;
+        }
+
+        // Validasi karakter sesuai basis
+        var patterns = { '10': /^[0-9]+$/, '2': /^[01]+$/, '8': /^[0-7]+$/, '16': /^[0-9A-F]+$/ };
+        if (!patterns[fromBase].test(raw)) {
+            err.classList.remove('hidden');
+            _converting = false;
+            return;
+        }
+        err.classList.add('hidden');
+
+        var dec = parseInt(raw, parseInt(fromBase, 10));
+        if (isNaN(dec) || dec < 0) {
+            err.classList.remove('hidden');
+            _converting = false;
+            return;
+        }
+
+        var ids = { '10':'num-dec', '2':'num-bin', '8':'num-oct', '16':'num-hex' };
+        var results = {
+            'num-dec': dec.toString(10),
+            'num-bin': dec.toString(2),
+            'num-oct': dec.toString(8),
+            'num-hex': dec.toString(16).toUpperCase()
+        };
+        Object.keys(results).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el !== srcInput) el.value = results[id];
+        });
+
+        _converting = false;
+    }
+
+    function clearNum() {
+        ['num-dec','num-bin','num-oct','num-hex'].forEach(function(id) {
+            document.getElementById(id).value = '';
+        });
+        document.getElementById('num-error').classList.add('hidden');
+    }
+
+    // ══════════════════════════════════════════════
+    // TAB 2 — ENKRIPSI CIPHER
+    // ══════════════════════════════════════════════
+    var _encMode = 'encrypt';
+
+    function setEncMode(m) {
+        _encMode = m;
+        document.getElementById('enc-mode-e').classList.toggle('enc-mode-active', m === 'encrypt');
+        document.getElementById('enc-mode-d').classList.toggle('enc-mode-active', m === 'decrypt');
+        runCipher();
+    }
+
+    // Caesar cipher core
+    function caesarChar(ch, shift, encrypt) {
+        var base = (ch >= 'a' && ch <= 'z') ? 97 : (ch >= 'A' && ch <= 'Z') ? 65 : -1;
+        if (base < 0) return ch;
+        var s = ((encrypt ? shift : (26 - shift)) % 26 + 26) % 26;
+        return String.fromCharCode((ch.charCodeAt(0) - base + s) % 26 + base);
+    }
+
+    function runCipher() {
+        var plain  = document.getElementById('enc-plain').value;
+        var output = document.getElementById('enc-cipher');
+        var info   = document.getElementById('enc-info');
+        var enc    = _encMode === 'encrypt';
+
+        if (!plain) { output.value = ''; info.textContent = ''; return; }
+
+        var result = '';
+        var shift = parseInt(document.getElementById('enc-shift').value, 10);
+        if (isNaN(shift) || shift < 1 || shift > 25) {
+            output.value = ''; info.textContent = ''; return;
+        }
+        for (var i = 0; i < plain.length; i++) {
+            result += caesarChar(plain[i], shift, enc);
+        }
+        info.textContent = 'Caesar Cipher — shift ' + shift + (enc ? ' (enkripsi)' : ' (dekripsi)');
+
+        output.value = result;
+    }
+
+    function copyEncResult() {
+        var txt = document.getElementById('enc-cipher').value;
+        if (!txt) return;
+        navigator.clipboard.writeText(txt).then(function() {
+            var btn = document.querySelector('[onclick="copyEncResult()"]');
+            var ori = btn.textContent;
+            btn.textContent = '✓ Disalin!';
+            setTimeout(function() { btn.textContent = ori; }, 1500);
+        }).catch(function() {
+            document.getElementById('enc-cipher').select();
+            document.execCommand('copy');
+        });
+    }
+
+    function clearEnc() {
+        document.getElementById('enc-plain').value  = '';
+        document.getElementById('enc-cipher').value = '';
+        document.getElementById('enc-info').textContent = '';
+    }
+    </script>
+
+    <button id="back-to-top" title="Kembali ke atas" aria-label="Kembali ke atas">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+    </button>
+
+    <script src="app.js"></script>
+    <script>
+        const backToTop = document.getElementById('back-to-top');
+        if (backToTop) {
+            window.addEventListener('scroll', () => backToTop.classList.toggle('visible', window.scrollY > 400));
+            backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        revealEls.forEach(el => observer.observe(el));
+    </script>
+    <script src="music-player.js"></script>
+</body>
+
+</html>
